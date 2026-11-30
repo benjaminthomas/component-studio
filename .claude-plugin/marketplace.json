@@ -1,0 +1,6 @@
+{
+  "name": "component-studio",
+  "description": "Guided workflow for original, tactile UI components",
+  "owner": { "name": "Benjamin Thomas", "url": "https://github.com/benjaminthomas" },
+  "plugins": [{ "name": "component-studio", "source": "./", "description": "Asks the right questions, then runs Creative Components and Dream Loop in order" }]
+}
