@@ -1,6 +1,6 @@
 ---
 name: component-studio
-description: Guided workflow for original, tactile web UI components made from real-world objects. Asks a short set of questions with suggested answers, turns them into a brief, saves it as a reusable preset, then runs the creative-components skill (ideas, concept images, build, verify, polish) and the dream-loop skill (realistic polish against a target image) in order, stopping only where the user must decide. Use when the user types /component-studio or $component-studio, asks to "start a component session", "run the component workflow", "make creative components with the full workflow", or names a saved component preset.
+description: Guided workflow for original, tactile web UI components made from real-world objects. Asks a short set of questions with suggested answers, turns them into a brief, saves it as a reusable preset, then runs the creative-components skill (ideas, concept images, build, verify, polish) and the dream-loop skill (realistic polish against a target image) in order, stopping only where the user must decide. Use when the user types /component-studio, $component-studio or @component-studio, asks to "start a component session", "run the component workflow", "make creative components with the full workflow", or names a saved component preset.
 ---
 
 # Component Studio

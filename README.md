@@ -30,7 +30,7 @@ npx skills add benjaminthomas/component-studio --skill component-studio -g
 
 The [`skills` installer](https://github.com/vercel-labs/skills) detects which agents you have and puts the skill in each one's folder. Pick specific ones with `-a codex cursor`. Leave out `-g` to install into the current project only. Needs Node 22.20+.
 
-Then start a new session and type `/component-studio` (in Codex: `$component-studio`, or just ask for "the component studio workflow").
+Then start a new session and type `/component-studio` (in Codex: `$component-studio`; in OpenCode: `@component-studio`; in any agent you can also just ask for "the component studio workflow").
 
 **Without the installer:** copy `skills/component-studio/` into your agent's skills folder, e.g. `~/.agents/skills/` (Codex), `~/.cursor/skills/` (Cursor), or `.agents/skills/` in a project (most agents).
 

@@ -1,6 +1,6 @@
 {
   "name": "component-studio",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Guided workflow for original, tactile UI components: asks the right questions, then runs Creative Components and Dream Loop in order",
   "author": { "name": "Benjamin Thomas", "url": "https://github.com/benjaminthomas" },
   "homepage": "https://github.com/benjaminthomas/component-studio",
