@@ -1,17 +1,29 @@
 # Component Studio
 
-A Claude Code plugin that runs the whole "real object → UI component" workflow from one command, so you don't have to retype the same prompt sequence every time.
+A skill for AI coding agents that runs the whole "real object → UI component" workflow from one command, so you don't have to retype the same prompt sequence every time. Works as a Claude Code plugin, and as a skill in Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf and other agents that support [Agent Skills](https://agentskills.io).
 
-Type `/component-studio` and it:
+The idea: pick a real object, think about how your hand moves with it, and give that move to the part of a website that needs it. A rolodex you turn becomes a testimonials carousel; luggage tags you punch become a pricing table.
+
+## What it does
+
+Start it and it:
 
 1. Checks the two skills it uses are installed (and offers to install them).
-2. Asks a few questions: the page, the UI patterns you need, the theme, how many, rendering style, images, effort, and whether to polish with Dream Loop.
+2. Asks three short rounds of questions, each with suggested answers you can click or pick by letter. Round 2's suggestions are written for your page, not generic.
 3. Writes a brief to `components/.studio/brief.md` and can save it as a **preset** you rerun later.
 4. Runs **Creative Components**: ideas → concept images → parallel build → browser checks → polish.
 5. Runs **Dream Loop** on the components you pick: a realistic target image, then build → screenshot → judge until the score reaches 8/10.
 6. Delivers a before/after board and an honest table of what's still weak.
 
 It stops only where you must decide: which ideas to build, approving image costs, and which components go to Dream Loop.
+
+### The questions
+
+| Round | Questions |
+|---|---|
+| 1. The page | Page type (detected from your project when possible) · who visits · which UI patterns you need |
+| 2. The ideas | 3 themes that suit your page · 3–4 starting objects as *object → move → pattern* · all-year or seasonal · how many to build |
+| 3. How to make it | Rendering (3D / 2.5D / physical) · concept images · builder effort · Dream Loop on or off, with a time budget |
 
 ## Install
 
@@ -22,17 +34,24 @@ It stops only where you must decide: which ideas to build, approving image costs
 /plugin install component-studio@component-studio
 ```
 
-**Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and other Agent Skills agents:**
+**Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf and other Agent Skills agents:**
 
 ```
 npx skills add benjaminthomas/component-studio --skill component-studio -g
 ```
 
-The [`skills` installer](https://github.com/vercel-labs/skills) detects which agents you have and puts the skill in each one's folder. Pick specific ones with `-a codex cursor`. Leave out `-g` to install into the current project only. Needs Node 22.20+.
+The [`skills` installer](https://github.com/vercel-labs/skills) detects which agents you have and puts the skill in each one's folder. Pick specific ones with `-a codex cursor opencode`. Leave out `-g` to install into the current project only. Needs Node 22.20+.
 
-Then start a new session and type `/component-studio` (in Codex: `$component-studio`; in OpenCode: `@component-studio`; in any agent you can also just ask for "the component studio workflow").
+**Without the installer:** copy `skills/component-studio/` into your agent's skills folder:
 
-**Without the installer:** copy `skills/component-studio/` into your agent's skills folder, e.g. `~/.agents/skills/` (Codex), `~/.cursor/skills/` (Cursor), or `.agents/skills/` in a project (most agents).
+| Agent | Project folder | Global folder |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Cursor | `.agents/skills/` | `~/.cursor/skills/` |
+| OpenCode | `.agents/skills/` | `~/.config/opencode/skills/` (also reads `~/.claude/skills` and `~/.agents/skills`) |
+| Gemini CLI | `.agents/skills/` | `~/.gemini/skills/` |
+| GitHub Copilot | `.agents/skills/` | `~/.copilot/skills/` |
 
 On first run it offers to install the two skills it depends on:
 
@@ -41,26 +60,49 @@ On first run it offers to install the two skills it depends on:
 
 Install Dream Loop from its original repo. Some skill-directory mirrors copy only `SKILL.md` and leave out the workflow files it needs.
 
+## Start it
+
+Start a new session after installing (skills load at start), then:
+
+| Agent | Type |
+|---|---|
+| Claude Code, Cursor and most others | `/component-studio` |
+| Codex | `$component-studio` |
+| OpenCode | `@component-studio` |
+| Any agent | "run the component studio workflow" |
+
+To test local changes in Claude Code without installing: `claude --plugin-dir ~/path/to/component-studio`.
+
 ## Needs
 
 - Node 22+, Google Chrome, Python 3 with Pillow, ffmpeg (demo videos only)
-- An image-generation tool connected to Claude for concept images and Dream Loop (e.g. Higgsfield, Nano Banana, GPT Image). Without one, ideas are described in text and Dream Loop is skipped unless you supply target images.
+- An image-generation tool for concept images and Dream Loop (e.g. Codex's built-in one, Higgsfield, Nano Banana, GPT Image). Without one, ideas are described in text and Dream Loop is skipped unless you supply target images.
 
 ## Presets
 
-Saved in your project at `components/.studio/presets/<name>.md`. Commit them to share a setup with the team, then run `/component-studio` and pick the preset.
+Saved in your project at `components/.studio/presets/<name>.md`. Commit them to share a setup with the team, then start Component Studio and pick the preset to skip the questions.
 
-## Other agents
+## How it adapts to each agent
 
-The skill adapts to what each agent can do:
-- **No multiple-choice tool:** questions come as a numbered list with lettered suggestions; reply like `1b 2a 3a,c`.
-- **No subagents:** components are built one at a time instead of in parallel, and the Dream Loop judge runs as a separate step.
-- **No image tool:** concepts are described in text, and Dream Loop needs target images you supply.
+| If the agent has no… | It does this instead |
+|---|---|
+| Multiple-choice question tool | Asks each round as a numbered list with lettered suggestions; reply like `1b 2a 3a,c` |
+| Subagents | Builds components one at a time, and runs the Dream Loop judge as a separate step |
+| Image tool | Describes concepts in text; Dream Loop needs target images you supply |
 
-Codex has built-in image generation; most other agents need an image tool connected.
+## Updating
+
+- **Claude Code:** `/plugin marketplace update component-studio`, then restart.
+- **Other agents:** run the same `npx skills add …` command again, or `npx skills update`, then start a new session.
 
 ## Good to know
 
-- Dream Loop's README says it has only been tested with GPT-6 Astra in Codex. This plugin always runs its **Pro workflow** (independent judge, 8/10 exit) when Claude is in charge.
+- Dream Loop's README says it has only been tested with GPT-6 Astra in Codex. Component Studio always asks for its **Pro workflow** (independent judge, 8/10 exit).
 - Without a time budget Dream Loop keeps looping until it hits 8/10, which can use a lot of tokens. The recommended answer sets 30 minutes per component.
+- Creative Components' scripts and fix rounds were written for Claude Code. In other agents, Component Studio's fallbacks cover those steps, so results may be slower or rougher.
+- Tested so far in Claude Code only. Reports from Codex, Cursor and OpenCode are welcome.
 - Based on the video [How I Design UI Nobody Has Seen Before (Claude Skill)](https://www.youtube.com/watch?v=67VRBFpwims).
+
+## License
+
+MIT
